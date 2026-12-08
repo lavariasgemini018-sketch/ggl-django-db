@@ -1,0 +1,31 @@
+{% extends 'students/base.html' %}
+
+{% block body_class %}portal-home-page{% endblock %}
+{% block brand_name %}GGL{% endblock %}
+{% block header_note %}Systems portal{% endblock %}
+{% block exit_link %}{% endblock %}
+
+{% block content %}
+<div class="container portal-home">
+    <section class="portal-intro">
+        <p class="eyebrow">WELCOME</p>
+        <h1>Information Systems Portal</h1>
+        <p class="page-description">Choose which records you want to manage.</p>
+    </section>
+
+    <section class="portal-options" aria-label="Choose a management system">
+        <article class="portal-option">
+            <p class="eyebrow">ACADEMIC RECORDS</p>
+            <h2>Students</h2>
+            <p>View, search, add, edit, and manage student information.</p>
+            <a class="btn btn-primary portal-button" href="{% url 'student_list' %}">Open Student Records</a>
+        </article>
+        <article class="portal-option">
+            <p class="eyebrow">FACULTY RECORDS</p>
+            <h2>Teachers</h2>
+            <p>View, search, add, edit, and manage teacher information.</p>
+            <a class="btn btn-primary portal-button" href="{% url 'teacher_list' %}">Open Teacher Records</a>
+        </article>
+    </section>
+</div>
+{% endblock %}
