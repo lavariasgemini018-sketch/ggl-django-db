@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: ./build.sh
-    startCommand: gunicorn student_information_system.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: gunicorn wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /
     envVars:
       - key: DATABASE_URL
