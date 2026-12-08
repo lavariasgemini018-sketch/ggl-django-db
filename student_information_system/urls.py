@@ -20,8 +20,6 @@ from students.views import portal_home
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),
-    path('accounts/', include('django.contrib.auth.urls')),
     path('', portal_home, name='portal_home'),
     path('students/', include('students.urls')),
     path('teachers/', include('teachers.urls')),

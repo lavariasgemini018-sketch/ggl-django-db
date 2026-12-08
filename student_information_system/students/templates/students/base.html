@@ -42,9 +42,6 @@
         .admin-avatar { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: 50%; background: #eeeaff; color: var(--navy); font-weight: 800; }
         .exit-link { padding: .4rem .6rem; border: 0; background: transparent; color: var(--ink); font-size: .85rem; font-weight: 700; text-decoration: none; }
         .exit-link:hover { color: var(--navy); text-decoration: underline; }
-        .logout-form { margin: 0; }
-        .logout-link { padding: .4rem .2rem; border: 0; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 650; }
-        .logout-link:hover { color: var(--navy); text-decoration: underline; }
         main { padding: 1.8rem clamp(1.2rem, 3vw, 2.5rem) 3.5rem; }
         main > .container { max-width: 1400px; padding: 0; }
         .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem; }
@@ -173,7 +170,6 @@
             <div class="topbar-actions">
                 <div class="admin-chip"><span class="admin-avatar">S</span><span>Student Portal</span></div>
                 {% block exit_link %}<a class="exit-link" href="{% url 'portal_home' %}">Exit</a>{% endblock %}
-                {% if request.user.is_authenticated %}<form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-link" type="submit">Log out</button></form>{% else %}<a class="exit-link" href="{% url 'login' %}">Sign in</a>{% endif %}
             </div>
         </header>
         <main>{% block content %}{% endblock %}</main>

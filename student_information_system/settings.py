@@ -170,11 +170,6 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = not DEBUG
 
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "portal_home"
-LOGOUT_REDIRECT_URL = "login"
-
-
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 

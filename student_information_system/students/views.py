@@ -1,5 +1,4 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.core.paginator import Paginator
 from .models import Student
@@ -10,7 +9,6 @@ from django.shortcuts import get_object_or_404
 def portal_home(request):
     return render(request, "students/portal_home.html")
 
-@login_required
 def student_create(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -27,7 +25,6 @@ def student_create(request):
         {"form": form, "title": "Add Student"},
     )
 
-@login_required
 def student_list(request):
     students = Student.objects.all()
     search_query = request.GET.get("q", "").strip()
@@ -74,7 +71,6 @@ def student_list(request):
     )
 
 
-@login_required
 def student_update(request, pk):
     student = get_object_or_404(Student, pk=pk)
 
@@ -100,7 +96,6 @@ def student_update(request, pk):
         }
     )
 
-@login_required
 def student_delete(request, pk):
     student = get_object_or_404(Student, pk=pk)
 
