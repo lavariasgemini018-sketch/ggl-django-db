@@ -38,12 +38,6 @@
         .topbar { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem clamp(1.2rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); background: var(--surface); }
         .crumb { color: var(--muted); font-size: .78rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
         .admin-chip { display: flex; align-items: center; gap: .65rem; color: var(--ink); font-size: .8rem; font-weight: 650; }
-        .topbar-actions { display: flex; align-items: center; gap: 1rem; }
-        .exit-link { padding: .4rem .6rem; border: 0; background: transparent; color: var(--ink); font-size: .85rem; font-weight: 700; text-decoration: none; }
-        .exit-link:hover { color: var(--forest); text-decoration: underline; }
-        .logout-form { margin: 0; }
-        .logout-link { padding: .4rem .2rem; border: 0; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 650; }
-        .logout-link:hover { color: var(--forest); text-decoration: underline; }
         .admin-avatar { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: 50%; background: #e8f3dc; color: var(--forest); font-weight: 800; }
         main { padding: 1.8rem clamp(1.2rem, 3vw, 2.5rem) 3.5rem; }
         main > .container { max-width: 1400px; padding: 0; }
@@ -137,7 +131,7 @@
         <nav aria-label="Main navigation">
             <a class="side-link active" href="{% url 'teacher_list' %}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-                Teacher records
+                TEACHER RECORDS
             </a>
         </nav>
         <div class="sidebar-bottom"><div class="status-line"><span class="status-dot"></span>Records workspace</div></div>
@@ -145,11 +139,7 @@
     <div class="workspace">
         <header class="topbar">
             <div class="crumb">Teacher management <span aria-hidden="true">/</span> Directory</div>
-            <div class="topbar-actions">
-                <div class="admin-chip"><span class="admin-avatar">T</span><span>Teacher Portal</span></div>
-                <a class="exit-link" href="{% url 'portal_home' %}">Exit</a>
-                {% if request.user.is_authenticated %}<form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-link" type="submit">Log out</button></form>{% endif %}
-            </div>
+            <div class="admin-chip"><span class="admin-avatar">T</span><span>Teacher Portal</span></div>
         </header>
         <main>{% block content %}{% endblock %}</main>
     </div>
